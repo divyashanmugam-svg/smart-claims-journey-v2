@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Release Note · Smart Claims Journey V2.0</title>
+<style>
+  :root {
+    /* ACKO tokens (primitives → used directly here since this is a standalone page) */
+    --purple50: #F3F3FF;
+    --purple100: #E1E0FE;
+    --purple600: #6841E6;
+    --purple700: #491FD4;
+    --purple800: #3A1BA5;
+    --purple950: #241362;
+    --grey50: #FBFBFB;
+    --grey100: #F5F5F5;
+    --grey150: #EBEBEB;
+    --grey200: #DCDCDC;
+    --grey500: #888888;
+    --grey550: #7A7A7A;
+    --grey700: #505050;
+    --grey800: #343434;
+    --greyWhite: #FFFFFF;
+    --green100: #DCFCE7;
+    --green700: #15803D;
+    --green800: #166534;
+    --amber50: #FFFBEB;
+    --amber700: #B45309;
+    --red50: #FEF2F2;
+    --red700: #B91C1C;
+
+    --radiusLg: 8px;
+    --radius4xl: 20px;
+    --radiusFull: 9999px;
+
+    --shadowMd: 0 2px 8px rgba(0,0,0,0.06);
+    --shadowLg: 0px 2px 16px 4px rgba(0,0,0,0.04);
+
+    --maxw: 860px;
+    --font: 'Euclid Circular B', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+
+  body {
+    font-family: var(--font);
+    color: var(--grey800);
+    background: var(--grey100);
+    line-height: 1.5;
+  }
+
+  .page {
+    max-width: var(--maxw);
+    margin: 0 auto;
+    padding: 32px 20px 80px;
+  }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    background: linear-gradient(135deg, var(--purple950) 0%, var(--purple700) 100%);
+    color: var(--greyWhite);
+    border-radius: var(--radius4xl);
+    padding: 40px 36px;
+    margin-bottom: 28px;
+  }
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    font-weight: 600;
+    background: rgba(255,255,255,0.14);
+    color: var(--greyWhite);
+    padding: 6px 12px;
+    border-radius: var(--radiusFull);
+    margin-bottom: 18px;
+  }
+  .hero h1 {
+    font-size: 34px;
+    line-height: 1.15;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    text-wrap: balance;
+    margin-bottom: 12px;
+  }
+  .hero .tagline {
+    font-size: 17px;
+    color: rgba(255,255,255,0.82);
+    max-width: 640px;
+  }
+  .hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    margin-top: 26px;
+    padding-top: 22px;
+    border-top: 1px solid rgba(255,255,255,0.16);
+  }
+  .hero-meta div { min-width: 120px; }
+  .hero-meta .k {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    color: rgba(255,255,255,0.6);
+    margin-bottom: 4px;
+  }
+  .hero-meta .v { font-size: 15px; font-weight: 600; }
+
+  /* ---------- Section scaffolding ---------- */
+  .section { margin-top: 44px; }
+  .section > .label {
+    font-size: 11px;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    font-weight: 600;
+    color: var(--purple600);
+    margin-bottom: 8px;
+  }
+  .section > h2 {
+    font-size: 24px;
+    font-weight: 600;
+    letter-spacing: -0.3px;
+    color: var(--grey800);
+    margin-bottom: 6px;
+  }
+  .section > .sub {
+    font-size: 16px;
+    color: var(--grey550);
+    max-width: 620px;
+    margin-bottom: 22px;
+  }
+
+  /* ---------- Wins (stat cards) ---------- */
+  .wins {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+  .stat {
+    background: var(--greyWhite);
+    border: 1px solid var(--grey150);
+    border-radius: var(--radius4xl);
+    padding: 24px;
+    box-shadow: var(--shadowMd);
+  }
+  .stat .num {
+    font-size: 38px;
+    font-weight: 700;
+    letter-spacing: -1px;
+    color: var(--purple700);
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+  }
+  .stat .num .delta {
+    display: inline-block;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--green700);
+    background: var(--green100);
+    padding: 4px 8px;
+    border-radius: var(--radiusFull);
+    margin-left: 8px;
+    vertical-align: middle;
+    letter-spacing: 0;
+  }
+  .stat .title { font-size: 15px; font-weight: 600; color: var(--grey800); margin: 12px 0 4px; }
+  .stat .desc { font-size: 14px; color: var(--grey550); }
+
+  /* ---------- Video ---------- */
+  .video-wrap {
+    background: var(--greyWhite);
+    border: 1px solid var(--grey150);
+    border-radius: var(--radius4xl);
+    padding: 24px;
+    box-shadow: var(--shadowLg);
+  }
+  .video-embed {
+    position: relative;
+    width: 100%;
+    border-radius: var(--radiusLg);
+    overflow: hidden;
+    background: #000;
+    line-height: 0;
+  }
+  .video-embed video {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    background: #000;
+  }
+  .video-cap {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 13px; color: var(--grey550);
+    margin-top: 14px;
+  }
+  .video-cap .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--purple600); }
+
+  /* ---------- Deep dive cards (problem / impact) ---------- */
+  .dive {
+    background: var(--greyWhite);
+    border: 1px solid var(--grey150);
+    border-radius: var(--radius4xl);
+    padding: 28px;
+    box-shadow: var(--shadowMd);
+    margin-bottom: 16px;
+  }
+  .dive .head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 18px; }
+  .dive .idx {
+    font-size: 13px; font-weight: 700; color: var(--purple600);
+    background: var(--purple50); border-radius: var(--radiusFull);
+    width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .dive h3 { font-size: 19px; font-weight: 600; letter-spacing: -0.2px; }
+
+  .pi-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .pi {
+    border-radius: var(--radiusLg);
+    padding: 16px 18px;
+  }
+  .pi .k {
+    font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px;
+    font-weight: 600; margin-bottom: 6px; display: flex; align-items: center; gap: 6px;
+  }
+  .pi .t { font-size: 14px; line-height: 1.55; }
+  .pi.problem { background: var(--red50); }
+  .pi.problem .k { color: var(--red700); }
+  .pi.impact { background: var(--green100); }
+  .pi.impact .k { color: var(--green800); }
+  .pi.impact .t strong { color: var(--green800); }
+
+  .what {
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid var(--grey150);
+    font-size: 14px;
+    color: var(--grey700);
+  }
+  .what strong { color: var(--grey800); }
+
+  /* ---------- Closing ---------- */
+  .closing {
+    background: var(--purple50);
+    border: 1px solid var(--purple100);
+    border-radius: var(--radius4xl);
+    padding: 32px;
+    margin-top: 44px;
+  }
+  .closing h2 { font-size: 22px; font-weight: 600; color: var(--purple950); margin-bottom: 10px; letter-spacing: -0.3px; }
+  .closing p { font-size: 16px; color: var(--grey700); max-width: 660px; }
+
+  .footer {
+    text-align: center;
+    font-size: 13px;
+    color: var(--grey500);
+    margin-top: 40px;
+  }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 640px) {
+    .hero { padding: 30px 22px; }
+    .hero h1 { font-size: 27px; }
+    .wins { grid-template-columns: 1fr; }
+    .pi-row { grid-template-columns: 1fr; }
+    .dive { padding: 22px; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HERO -->
+  <header class="hero">
+    <span class="eyebrow">Release note · Auto Claims</span>
+    <h1>Smart Claims Journey V2.0</h1>
+    <p class="tagline">We rebuilt First Notice of Loss around precision and transparency instead of steering — turning claim registration from a source of anxiety into a driver of trust and efficiency.</p>
+    <div class="hero-meta">
+      <div><div class="k">Module</div><div class="v">FNOL &amp; Post-Submission</div></div>
+      <div><div class="k">Release date</div><div class="v">8 July 2026</div></div>
+      <div><div class="k">Status</div><div class="v">Live</div></div>
+    </div>
+  </header>
+
+  <!-- WINS -->
+  <section class="section">
+    <div class="label">The wins</div>
+    <h2>What moved</h2>
+    <p class="sub">Four numbers tell the story — cleaner data going in, fewer support touches, and more customers completing the journey.</p>
+    <div class="wins">
+      <div class="stat">
+        <div class="num">12.3%<span class="delta">▼ from ~35%</span></div>
+        <div class="title">Location mismatch rate</div>
+        <div class="desc">Smart garage capture cut wasted field visits and surveyor reschedules by two-thirds.</div>
+      </div>
+      <div class="stat">
+        <div class="num">0.23<span class="delta">▼ 38%</span></div>
+        <div class="title">Pre-claim interactions per claim</div>
+        <div class="desc">Down from 0.37 — a sharp drop in early-stage support volume.</div>
+      </div>
+      <div class="stat">
+        <div class="num">58.2%</div>
+        <div class="title">Claim registration conversion</div>
+        <div class="desc">Of users who view the mandatory survey screen now go on to register.</div>
+      </div>
+      <div class="stat">
+        <div class="num">62.1%</div>
+        <div class="title">Complimentary pick-up opt-in</div>
+        <div class="desc">Adoption when pick-up is positioned as convenience, not the headline.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIDEO -->
+  <section class="section">
+    <div class="label">Watch</div>
+    <h2>The journey, in 2 minutes</h2>
+    <p class="sub">A narrated walkthrough of the new FNOL flow — from incident selection to expectation-setting.</p>
+    <div class="video-wrap">
+      <div class="video-embed">
+        <video controls preload="metadata" playsinline>
+          <source src="release-video.mp4" type="video/mp4" />
+          Your browser doesn't support embedded video. <a href="release-video.mp4">Download the video</a> instead.
+        </video>
+      </div>
+      <div class="video-cap"><span class="dot"></span>Narrated walkthrough · with voice-over · by Divya Shanmugam</div>
+    </div>
+  </section>
+
+  <!-- DEEP DIVE -->
+  <section class="section">
+    <div class="label">The detail</div>
+    <h2>Problem &amp; impact, area by area</h2>
+    <p class="sub">Each change started from a real friction point. Here's what was breaking, what we did, and what it moved.</p>
+
+    <!-- 1 -->
+    <div class="dive">
+      <div class="head"><span class="idx">1</span><h3>Survey-first, pick-up second</h3></div>
+      <div class="pi-row">
+        <div class="pi problem">
+          <div class="k">Problem</div>
+          <div class="t">"Free pick-up" led the flow, so customers treated the mandatory inspection survey as optional — breaking claim validation downstream.</div>
+        </div>
+        <div class="pi impact">
+          <div class="k">Impact</div>
+          <div class="t"><strong>58.2%</strong> survey-to-registration conversion, and <strong>62.1%</strong> opt in to pick-up once it's framed as a bonus.</div>
+        </div>
+      </div>
+      <div class="what"><strong>What changed:</strong> The mandatory survey now leads as the non-negotiable foundation. Complimentary pick-up is layered in afterwards, strictly as a premium convenience.</div>
+    </div>
+
+    <!-- 2 -->
+    <div class="dive">
+      <div class="head"><span class="idx">2</span><h3>Smart garage location capture</h3></div>
+      <div class="pi-row">
+        <div class="pi problem">
+          <div class="k">Problem</div>
+          <div class="t">Free-text address inputs produced wrong locations — non-garages, homes, cafés — driving surveyor reschedules and CX callbacks to fix addresses.</div>
+        </div>
+        <div class="pi impact">
+          <div class="k">Impact</div>
+          <div class="t">Location mismatch dropped to <strong>12.3%</strong> from peaks of ~35%, minimising wasted field visits.</div>
+        </div>
+      </div>
+      <div class="what"><strong>What changed:</strong> Google Places search maps directly to our partner database (auto-flagging non-cashless), a real-time guardrail blocks non-garage locations ("This doesn't look like a garage. Are you sure?"), and cars already at a garage skip steering entirely — we just capture with precision.</div>
+    </div>
+
+    <!-- 3 -->
+    <div class="dive">
+      <div class="head"><span class="idx">3</span><h3>Sharper incident classification</h3></div>
+      <div class="pi-row">
+        <div class="pi problem">
+          <div class="k">Problem</div>
+          <div class="t">Non-accidental damage (rat bites, falling objects, parking dents) had no home, and customers unsure of a date got stuck — leading to mis-routing.</div>
+        </div>
+        <div class="pi impact">
+          <div class="k">Impact</div>
+          <div class="t">Correct routing from the start and richer context to power <strong>automated assessment</strong> and logical workflows.</div>
+        </div>
+      </div>
+      <div class="what"><strong>What changed:</strong> A dedicated "non-accidental damage" path, plus adaptive questioning — if a date is unknown, we ask "when did you become aware of the damage?" instead — and we insist on specific detail in the description.</div>
+    </div>
+
+    <!-- 4 -->
+    <div class="dive">
+      <div class="head"><span class="idx">4</span><h3>Expectations set on the success screen</h3></div>
+      <div class="pi-row">
+        <div class="pi problem">
+          <div class="k">Problem</div>
+          <div class="t">After submitting, customers hit a "black box" — no clarity on next steps or timelines, which drove anxiety-led status-check calls.</div>
+        </div>
+        <div class="pi impact">
+          <div class="k">Impact</div>
+          <div class="t">Eliminated the post-pickup black box and reduced <strong>anxiety-driven status calls</strong>.</div>
+        </div>
+      </div>
+      <div class="what"><strong>What changed:</strong> Success screens now act as digital handlers — a scenario-specific "upcoming" action (pickup vs. self-drop vs. garage), a visualised timeline with realistic estimates ("repair: 7–30 days"), and proactive guardrails ("drop off by Tuesday", "changing garages causes delay") surfaced before they become problems.</div>
+    </div>
+  </section>
+
+  <!-- CLOSING -->
+  <section class="closing">
+    <h2>Why this matters</h2>
+    <p>This is a strategic realignment, not a UX polish. By prioritising transparency over persuasion and precision over steering, we've turned FNOL into a trust-building engine. When customers understand the <em>why</em> behind a requirement and feel supported with clear expectations, they don't just comply — they convert, at a meaningfully lower operational cost.</p>
+  </section>
+
+  <div class="footer">Smart Claims Journey V2.0 · Auto Claims · ACKO · 8 July 2026</div>
+
+</div>
+</body>
+</html>
