@@ -235,6 +235,21 @@
     margin-top: 14px;
   }
   .video-cap .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--purple600); }
+  .video-embed.placeholder {
+    aspect-ratio: 16 / 9;
+    display: flex; align-items: center; justify-content: center;
+    background: linear-gradient(135deg, var(--purple950), var(--purple700));
+    line-height: 1.4;
+  }
+  .ph-inner { text-align: center; color: var(--greyWhite); padding: 20px; }
+  .ph-play {
+    width: 64px; height: 64px; border-radius: 50%;
+    background: rgba(255,255,255,0.14);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px; margin: 0 auto 18px; padding-left: 4px;
+  }
+  .ph-title { font-size: 22px; font-weight: 700; letter-spacing: -0.3px; }
+  .ph-sub { font-size: 14px; color: rgba(255,255,255,0.72); margin-top: 6px; }
 
   /* ---------- Deep dive cards (problem / impact) ---------- */
   .dive {
@@ -341,7 +356,7 @@
         <div class="desc">Customers who contacted CX before and during claim registration. Down sharply as NCB visibility, clearer expectations, and transparent garage selection remove the reasons to call.</div>
       </div>
       <div class="stat">
-        <div class="num">~80–88%<span class="delta">▲ from ~65–74%</span></div>
+        <div class="num">80%<span class="delta">▲ from ~65%</span></div>
         <div class="title">ServiceOS Promise Success rate</div>
         <div class="desc">The share of tasks completed within promise — up meaningfully across PI, Survey and Pickup since the revamp. The lift is driven by positioning the mandatory survey first, sharper location accuracy, and the new pre-trip confirmation feature.</div>
       </div>
@@ -366,6 +381,23 @@
         </video>
       </div>
       <div class="video-cap"><span class="dot"></span>Narrated walkthrough · with voice-over · by Divya Shanmugam</div>
+    </div>
+  </section>
+
+  <!-- VIDEO · NCB -->
+  <section class="section">
+    <div class="label">Watch · NCB transparency</div>
+    <h2>NCB reset, made clear upfront</h2>
+    <p class="sub">Before a claim is reported, we now flag the No Claim Bonus reset explicitly — so customers decide with full awareness, not surprise.</p>
+    <div class="video-wrap">
+      <div class="video-embed placeholder">
+        <div class="ph-inner">
+          <div class="ph-play">▶</div>
+          <div class="ph-title">NCB reset — know before you claim</div>
+          <div class="ph-sub">Video coming soon</div>
+        </div>
+      </div>
+      <div class="video-cap"><span class="dot"></span>NCB reset awareness · walkthrough (video to be added)</div>
     </div>
   </section>
 
