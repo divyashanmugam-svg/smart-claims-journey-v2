@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Release Note · Smart Claims Journey V2.0</title>
+<title>Release Note · Car NOL revamp</title>
 <style>
   :root {
     /* ACKO tokens (primitives → used directly here since this is a standalone page) */
@@ -168,8 +168,43 @@
     vertical-align: middle;
     letter-spacing: 0;
   }
+  .stat .num .delta.warn { color: var(--amber700); background: var(--amber50); }
+  .stat .tbd { color: var(--amber700); }
   .stat .title { font-size: 15px; font-weight: 600; color: var(--grey800); margin: 12px 0 4px; }
   .stat .desc { font-size: 14px; color: var(--grey550); }
+
+  /* ---------- Metric table (ServiceOS) ---------- */
+  .table-wrap {
+    background: var(--greyWhite);
+    border: 1px solid var(--grey150);
+    border-radius: var(--radius4xl);
+    box-shadow: var(--shadowMd);
+    overflow-x: auto;
+  }
+  table.metrics { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 520px; }
+  table.metrics th, table.metrics td { padding: 14px 18px; text-align: left; }
+  table.metrics thead th {
+    font-size: 11px; text-transform: uppercase; letter-spacing: 0.4px;
+    color: var(--grey500); font-weight: 600; background: var(--grey50);
+    border-bottom: 1px solid var(--grey150);
+  }
+  table.metrics tbody tr { border-bottom: 1px solid var(--grey150); }
+  table.metrics tbody tr:last-child { border-bottom: none; }
+  table.metrics td.task { font-weight: 600; color: var(--grey800); }
+  table.metrics td.num { font-variant-numeric: tabular-nums; color: var(--grey700); }
+  table.metrics td.recent { font-weight: 600; color: var(--grey800); }
+  table.metrics .up { color: var(--green700); font-weight: 600; white-space: nowrap; }
+  table.metrics .down { color: var(--red700); font-weight: 600; white-space: nowrap; }
+  .table-note { font-size: 13px; color: var(--grey550); margin-top: 12px; }
+  .release-list { margin-top: 18px; padding: 0; list-style: none; }
+  .release-list li {
+    position: relative; padding: 11px 0 11px 108px; font-size: 14px;
+    color: var(--grey700); border-top: 1px solid var(--grey150);
+  }
+  .release-list li:first-child { border-top: none; }
+  .release-list .date {
+    position: absolute; left: 0; top: 11px; font-weight: 600; color: var(--purple700); font-size: 13px;
+  }
 
   /* ---------- Video ---------- */
   .video-wrap {
@@ -269,6 +304,8 @@
     .wins { grid-template-columns: 1fr; }
     .pi-row { grid-template-columns: 1fr; }
     .dive { padding: 22px; }
+    .release-list li { padding: 8px 0 8px 0; }
+    .release-list .date { position: static; display: block; margin-bottom: 2px; }
   }
 </style>
 </head>
@@ -277,12 +314,12 @@
 
   <!-- HERO -->
   <header class="hero">
-    <span class="eyebrow">Release note · Auto Claims</span>
-    <h1>Smart Claims Journey V2.0</h1>
-    <p class="tagline">We rebuilt First Notice of Loss around precision and transparency instead of steering — turning claim registration from a source of anxiety into a driver of trust and efficiency.</p>
+    <span class="eyebrow">Release note · Car claims</span>
+    <h1>Car NOL revamp</h1>
+    <p class="tagline">By shifting from steering-first to customer-transparency-first logic, this release tackles the biggest drivers of serviceOS task failure — expectation mismatch on the mandatory survey, location accuracy, and unclear next steps after submission — cutting support volume and field-ops waste.</p>
     <div class="hero-meta">
       <div><div class="k">Module</div><div class="v">FNOL &amp; Post-Submission</div></div>
-      <div><div class="k">Release date</div><div class="v">8 July 2026</div></div>
+      <div><div class="k">Release date</div><div class="v">Phased · mid-June to early July</div></div>
       <div><div class="k">Status</div><div class="v">Live</div></div>
     </div>
   </header>
@@ -291,29 +328,60 @@
   <section class="section">
     <div class="label">The wins</div>
     <h2>What moved</h2>
-    <p class="sub">Four numbers tell the story — cleaner data going in, fewer support touches, and more customers completing the journey.</p>
+    <p class="sub">Four service metrics tell the story — cleaner location data going in, fewer support touches, and more customers finishing on their own. Each is explained below.</p>
     <div class="wins">
       <div class="stat">
         <div class="num">12.3%<span class="delta">▼ from ~35%</span></div>
         <div class="title">Location mismatch rate</div>
-        <div class="desc">Smart garage capture cut wasted field visits and surveyor reschedules by two-thirds.</div>
+        <div class="desc">The gap between where a task was meant to happen and where it actually did. When the lat/long delta crosses a few hundred metres, a geofence warning fires. Fewer mismatches means fewer wasted field visits and surveyor reschedules.</div>
       </div>
       <div class="stat">
-        <div class="num">0.23<span class="delta">▼ 38%</span></div>
+        <div class="num">0.23<span class="delta">▼ from 0.37</span></div>
         <div class="title">Pre-claim interactions per claim</div>
-        <div class="desc">Down from 0.37 — a sharp drop in early-stage support volume.</div>
+        <div class="desc">Customers who contacted CX before and during claim registration. Down sharply as NCB visibility, clearer expectations, and transparent garage selection remove the reasons to call.</div>
       </div>
       <div class="stat">
-        <div class="num">58.2%</div>
-        <div class="title">Claim registration conversion</div>
-        <div class="desc">Of users who view the mandatory survey screen now go on to register.</div>
+        <div class="num"><span class="tbd">TBD</span><span class="delta warn">▲ from ~20%</span></div>
+        <div class="title">FNOL completion — self-serve, no CX</div>
+        <div class="desc">Customers who finish registering their claim entirely self-serve, without contacting CX. Earlier, people who couldn't relocate the garage where they'd dropped the car fell back to agents; the cleaned-up journey now needs zero CX. Up from a ~20% baseline.</div>
       </div>
       <div class="stat">
         <div class="num">62.1%</div>
-        <div class="title">Complimentary pick-up opt-in</div>
-        <div class="desc">Adoption when pick-up is positioned as convenience, not the headline.</div>
+        <div class="title">Courtesy pick-up opt-in</div>
+        <div class="desc">Customers who take the courtesy pick-up once it's positioned as a convenience, after the mandatory survey — not as the headline of the flow.</div>
       </div>
     </div>
+  </section>
+
+  <!-- SERVICEOS PROMISE SUCCESS -->
+  <section class="section">
+    <div class="label">ServiceOS impact</div>
+    <h2>Promise Success % — 14-week trend</h2>
+    <p class="sub">Over the last 14 weeks, ServiceOS Promise Success % improved meaningfully across the key task types we track — PI, Car Survey, Bike Survey and Car Pickup — moving in step with the Car NOL releases below.</p>
+    <div class="table-wrap">
+      <table class="metrics">
+        <thead>
+          <tr><th>Task type</th><th>14-week avg</th><th>Early weeks</th><th>Recent weeks</th><th>Trend</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="task">PI</td><td class="num">78.2%</td><td class="num">~71–74%</td><td class="recent">~86–88%</td><td class="up">▲ up</td></tr>
+          <tr><td class="task">Car Survey</td><td class="num">74.3%</td><td class="num">~67–70%</td><td class="recent">~81–82%</td><td class="up">▲ up</td></tr>
+          <tr><td class="task">Bike Survey</td><td class="num">79.7%</td><td class="num">~69–80%</td><td class="recent">~85–88%</td><td class="up">▲ up</td></tr>
+          <tr><td class="task">Car Pickup</td><td class="num">71.5%</td><td class="num">~64–67%</td><td class="recent">~78–83%</td><td class="up">▲ up</td></tr>
+          <tr><td class="task">Car Drop</td><td class="num">38.9%</td><td class="num">~37–43%</td><td class="recent">~32–38%</td><td class="down">▼ down</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note">Car Drop is the one exception — success dipped over the period and is being tracked separately.</p>
+
+    <div class="label" style="margin-top: 28px;">What drove it — Car NOL releases</div>
+    <ul class="release-list">
+      <li><span class="date">May 22</span>Pre-trip confirmation and no-call SOP rolled out pan-India for PI, Survey, Pickup and Drop.</li>
+      <li><span class="date">June 3</span>Same-zone recovery and FE start reminders rolled out pan-India.</li>
+      <li><span class="date">June 4</span>Improved pre-trip confirmation messaging went live pan-India.</li>
+      <li><span class="date">June 22</span>Customer claim journey improvements went live pan-India for Pickup and Survey.</li>
+      <li><span class="date">July 2</span>Cross-zone recovery released pan-India.</li>
+    </ul>
   </section>
 
   <!-- VIDEO -->
@@ -344,14 +412,14 @@
       <div class="pi-row">
         <div class="pi problem">
           <div class="k">Problem</div>
-          <div class="t">"Free pick-up" led the flow, so customers treated the mandatory inspection survey as optional — breaking claim validation downstream.</div>
+          <div class="t">Pick-up led the flow as a free perk, so customers treated the mandatory inspection survey as optional — breaking claim validation downstream.</div>
         </div>
         <div class="pi impact">
           <div class="k">Impact</div>
-          <div class="t"><strong>58.2%</strong> survey-to-registration conversion, and <strong>62.1%</strong> opt in to pick-up once it's framed as a bonus.</div>
+          <div class="t"><strong>62.1%</strong> take the courtesy pick-up once it's framed as a convenience, and expectation mismatch on the survey drops away.</div>
         </div>
       </div>
-      <div class="what"><strong>What changed:</strong> The mandatory survey now leads as the non-negotiable foundation. Complimentary pick-up is layered in afterwards, strictly as a premium convenience.</div>
+      <div class="what"><strong>What changed:</strong> The mandatory survey now leads as the non-negotiable foundation. Courtesy pick-up is layered in afterwards, strictly as a convenience.</div>
     </div>
 
     <!-- 2 -->
@@ -364,7 +432,7 @@
         </div>
         <div class="pi impact">
           <div class="k">Impact</div>
-          <div class="t">Location mismatch dropped to <strong>12.3%</strong> from peaks of ~35%, minimising wasted field visits.</div>
+          <div class="t">Location mismatch dropped to <strong>12.3%</strong> from peaks of ~35% — fewer geofence warnings and wasted field visits.</div>
         </div>
       </div>
       <div class="what"><strong>What changed:</strong> Google Places search maps directly to our partner database (auto-flagging non-cashless), a real-time guardrail blocks non-garage locations ("This doesn't look like a garage. Are you sure?"), and cars already at a garage skip steering entirely — we just capture with precision.</div>
@@ -406,10 +474,10 @@
   <!-- CLOSING -->
   <section class="closing">
     <h2>Why this matters</h2>
-    <p>This is a strategic realignment, not a UX polish. By prioritising transparency over persuasion and precision over steering, we've turned FNOL into a trust-building engine. When customers understand the <em>why</em> behind a requirement and feel supported with clear expectations, they don't just comply — they convert, at a meaningfully lower operational cost.</p>
+    <p>This is a strategic realignment, not a UX polish. By prioritising customer transparency over steering, the Car NOL revamp turns FNOL into a trust-building engine — and the serviceOS Promise Success lift across PI, Survey and Pickup shows it working. When customers understand the <em>why</em> behind a requirement and see clear next steps, they finish on their own, at a meaningfully lower operational cost.</p>
   </section>
 
-  <div class="footer">Smart Claims Journey V2.0 · Auto Claims · ACKO · 8 July 2026</div>
+  <div class="footer">Car NOL revamp · Car claims · ACKO · phased mid-June to early July 2026</div>
 
 </div>
 </body>
