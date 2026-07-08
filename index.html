@@ -172,6 +172,9 @@
   .stat .tbd { color: var(--amber700); }
   .stat .title { font-size: 15px; font-weight: 600; color: var(--grey800); margin: 12px 0 4px; }
   .stat .desc { font-size: 14px; color: var(--grey550); }
+  .stat.wide { grid-column: 1 / -1; display: flex; align-items: center; gap: 28px; }
+  .stat.wide .num { flex-shrink: 0; }
+  .stat.wide .title { margin-top: 0; }
 
   /* ---------- Metric table (ServiceOS) ---------- */
   .table-wrap {
@@ -321,6 +324,7 @@
     .dive { padding: 22px; }
     .release-list li { padding: 8px 0 8px 0; }
     .release-list .date { position: static; display: block; margin-bottom: 2px; }
+    .stat.wide { flex-direction: column; align-items: flex-start; gap: 12px; }
   }
 </style>
 </head>
@@ -343,7 +347,7 @@
   <section class="section">
     <div class="label">The wins</div>
     <h2>What moved</h2>
-    <p class="sub">Four service metrics tell the story — cleaner location data going in, fewer support touches, and more customers finishing on their own. Each is explained below.</p>
+    <p class="sub">Five service metrics tell the story — cleaner location data going in, fewer support touches, and more customers finishing on their own. Each is explained below.</p>
     <div class="wins">
       <div class="stat">
         <div class="num">12.3%<span class="delta">▼ from ~35%</span></div>
@@ -364,6 +368,13 @@
         <div class="num">62.1%</div>
         <div class="title">Courtesy pick-up opt-in</div>
         <div class="desc">Customers who take the courtesy pick-up once it's positioned as a convenience, after the mandatory survey — not as the headline of the flow.</div>
+      </div>
+      <div class="stat wide">
+        <div class="num">80%<span class="delta">▲ from ~50%</span></div>
+        <div class="wide-body">
+          <div class="title">FNOL completion — car already at garage</div>
+          <div class="desc">Customers whose car is already at a garage who complete claim registration. With garages now easy to pin on Google Maps, people no longer struggle to relocate where they dropped the car and fall back to CX — completion climbed from ~50% to 80%.</div>
+        </div>
       </div>
     </div>
   </section>
